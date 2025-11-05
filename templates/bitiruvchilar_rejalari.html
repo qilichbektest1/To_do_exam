@@ -1,0 +1,7 @@
+<h1>Bitiruvchi talabalar rejalar</h1>
+<hr>
+{% for reja in rejalar %}
+    <p>{{ forloop.counter }}. {{ reja.sarlavha }} - {{ reja.student.ism }} - {{ reja.sana }}</p>
+{% empty %}
+    <p>Bitiruvchi talabalar uchun rejalar mavjud emas.</p>
+{% endfor %}

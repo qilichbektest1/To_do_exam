@@ -1,0 +1,11 @@
+<h1>Yangi reja qo'shish</h1>
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Qo'shish</button>
+</form>
+
+<br>
+<a href="/rejalar/">🔙 Rejalar sahifasiga qaytish</a>

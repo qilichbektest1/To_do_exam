@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Rejalar</title>
+</head>
+<body>
+    <h1>Rejalar ro'yxati</h1>
+    <a href="/studentlar/">Studentlarni ko'rish</a>
+    <hr>
+    {% for reja in rejalar %}
+        <p>
+            {{ forloop.counter }}. <strong>{{ reja.sarlavha }}</strong> -
+            <a href="/rejalar/ochirish/{{ reja.id }}/" style="color:red;">[O'chirish]</a>
+            <br><br>
+            {{ reja.batafsil|default:"Batafsil yo'q" }}<br>
+            Sana: {{ reja.sana }} - Bajarildi: {{ reja.bajarildi }}<br>
+            Student: {{ reja.student.ism }}
+        </p>
+    {% endfor %}
+    <hr>
+    <h2>Yangi reja qo'shish</h2>
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Qo'shish</button>
+</form>
+</body>
+</html>

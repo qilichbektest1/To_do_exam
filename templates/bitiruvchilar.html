@@ -1,0 +1,7 @@
+  <h1>3-kurs va undan yuqori talabalar</h1>
+<hr>
+{% for talaba in talabalar %}
+    <p>{{ forloop.counter }}. {{ talaba.ism }} - {{ talaba.kurs }}-kurs</p>
+{% empty %}
+    <p>3-kursdan yuqori talabalar mavjud emas.</p>
+{% endfor %}

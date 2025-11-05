@@ -1,0 +1,7 @@
+<h1>Hali bajarilmagan rejalar</h1>
+<hr>
+{% for reja in rejalar %}
+    <p>{{ forloop.counter }}. {{ reja.sarlavha }} - {{ reja.sana }}</p>
+{% empty %}
+    <p>Barcha rejalar bajarilgan.</p>
+{% endfor %}

@@ -1,0 +1,7 @@
+<h1>Yoshi 20 dan katta talabalar</h1>
+<hr>
+{% for talaba in talabalar %}
+    <p>{{ forloop.counter }}. {{ talaba.ism }} - {{ talaba.yosh }} yosh</p>
+{% empty %}
+    <p>Bunday talabalar mavjud emas.</p>
+{% endfor %}

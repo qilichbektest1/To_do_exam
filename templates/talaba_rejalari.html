@@ -1,0 +1,7 @@
+<h1>{{ student.ism }} talabaga tegishli rejalar</h1>
+<hr>
+{% for reja in rejalar %}
+    <p>{{ forloop.counter }}. {{ reja.sarlavha }} - {{ reja.sana }}</p>
+{% empty %}
+    <p>Talabaga tegishli rejalar mavjud emas.</p>
+{% endfor %}
