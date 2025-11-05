@@ -45,7 +45,7 @@ def bajarilmagan_rejalar_view(request):
     rejalar = Reja.objects.filter(bajarildi=False)
     return render(request, 'bajarilmagan_rejalar.html', {'rejalar': rejalar})
 
-# Kamida 3-kurs bo'lgan talabalar
+
 def bitiruvchilar_view(request):
     talabalar = Student.objects.filter(kurs__gte=3)
     return render(request, 'bitiruvchilar.html', {'talabalar': talabalar})
@@ -54,13 +54,13 @@ def kattalar_view(request):
     talabalar = Student.objects.filter(yosh__gt=20)
     return render(request, 'kattalar.html', {'talabalar': talabalar})
 
-# 9. Bitiruvchi talabalar (3-kurs va undan yuqori) ga tegishli barcha rejalar
+
 def bitiruvchilar_rejalari_view(request):
     bitiruvchilar = Student.objects.filter(kurs__gte=3)
     rejalar = Reja.objects.filter(student__in=bitiruvchilar)
     return render(request, 'bitiruvchilar_rejalari.html', {'rejalar': rejalar})
 
-# 10. Tanlangan bitta talabaning barcha rejalari
+
 def talaba_rejalari_view(request, talaba_id):
     student = get_object_or_404(Student, id=talaba_id)
     rejalar = Reja.objects.filter(student=student)
